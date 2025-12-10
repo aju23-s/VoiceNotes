@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VoiceNote - Free speech to text note taking app">
+    <meta name="keywords" content="speech to text, voice notes, transcription, voice recognition">
+    <meta name="author" content="aj production">
+
+    <title>VN</title>
+    <link rel="Stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-bar">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>VoiceNote</h1>
+                    </a>
+                </div>
+                <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+                <nav class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="about-us.html">About us</a>
+                    <a href="https://www.instagram.com/aaju_sharma/">Contact Us</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="app-content">
+            <div class="voice-controls">
+                
+                <select id="languageSelect" class="language-selector">
+                    <option value="en-US">English (US)</option>
+                    <option value="hi-IN">Hindi (India)</option>
+                    <option value="ne-NP">Nepali (Nepal)</option>
+                    <option value="ko-KR">Korean (Korea)</option>
+                    <option value="ja-JP">Japanese (Japan)</option>
+                </select>
+
+                <button id="startBtn" class="voice-btn">
+                    <i>🎤</i> Start Recording
+                </button>
+                <button id="stopBtn" class="voice-btn" disabled>
+                    <i>⏹️</i> Stop Recording
+                </button>
+                <div class="status" id="status">Click "Start Recording" to begin</div>
+            </div>
+
+            <div class="notes-section">
+                <h2>Current Note</h2>
+                <textarea id="noteText" placeholder="Your transcribed text will appear here..."></textarea>
+                <div class="action-buttons">
+                    <button id="saveBtn" class="btn btn-primary">
+                        <i>💾</i> Save Note
+                    </button>
+                    <button id="clearBtn" class="btn btn-outline">
+                        <i>🗑️</i> Clear
+                    </button>
+                </div>
+
+                <!-- Manual input as fallback -->
+                <div class="manual-input">
+                    <h3>Manual Input (Fallback)</h3>
+                    <textarea id="manualInput"
+                        placeholder="If voice recognition doesn't work, you can type your notes here..."></textarea>
+                    <button id="addManualText" class="btn btn-outline">
+                        <i>➕</i> Add to Note
+                    </button>
+                </div>
+
+                <div class="instructions">
+                    <h3>How to Use:</h3>
+                    <ul>
+                        <li>Click "Start Recording" and allow microphone access</li>
+                        <li>Speak clearly - your words will appear as text</li>
+                        <li>Click "Stop Recording" when finished</li>
+                        <li>Edit the text if needed, then save your note</li>
+                        <li>Download notes as PDF or TXT files</li>
+                        <li><strong>Note:</strong> Voice recognition works best in Chrome/Edge browsers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="saved-notes">
+                <h2>Saved Notes</h2>
+                <div class="saved-notes-list" id="savedNotesList">
+                    <!-- Saved notes will appear here -->
+                </div>
+                <div class="action-buttons">
+                    <button id="exportPdfBtn" class="btn btn-success">
+                        <i>📄</i> Export All as PDF
+                    </button>
+                    <button id="exportTxtBtn" class="btn btn-outline">
+                        <i>📝</i> Export All as TXT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>VoiceNote &copy; 2026 - Created by aj production</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
